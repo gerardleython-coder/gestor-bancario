@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="HU-005 Creación de Cuenta Bancaria" skipped="2" tests="2" time="1.04" timestamp="2025-11-04 06:20:29"><testcase name="Creación exitosa de cuenta bancaria"><skipped/></testcase><testcase name="Creación fallida por número de cuenta duplicado"><skipped/></testcase></testsuite>

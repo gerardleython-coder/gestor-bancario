@@ -1,0 +1,3 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"HU-002 Consulta de Saldo","Consulta exitosa de saldo","PENDING","2025-11-04T18:44:22.6368323-05:00[America/Bogota]","0.0","0.96"
+"HU-002 Consulta de Saldo","Consulta fallida por cuenta no existente","PENDING","2025-11-04T18:44:23.714126-05:00[America/Bogota]","0.0","0.35"
