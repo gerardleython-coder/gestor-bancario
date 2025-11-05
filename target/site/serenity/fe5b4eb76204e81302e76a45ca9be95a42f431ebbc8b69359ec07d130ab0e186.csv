@@ -1,4 +1,2 @@
 "Story","Title","Result","Date","Stability","Duration (s)"
-"HU-002 Consulta de Saldo","Consulta fallida por cuenta no existente","SUCCESS","2025-11-04T18:52:26.8625122-05:00[America/Bogota]","0.0","0.35"
-"HU-001 Registro de Nuevo Usuario","Registro exitoso de nuevo usuario","SUCCESS","2025-11-04T18:20:32.720341-05:00[America/Bogota]","0.0","0.25"
-"HU-001 Registro de Nuevo Usuario","Registro fallido por datos invalidos","SUCCESS","2025-11-04T18:20:33.0507009-05:00[America/Bogota]","0.0","0.23"
+"HU-002 Consulta de Saldo","Consulta fallida por cuenta no existente","SUCCESS","2025-11-04T21:23:07.2411418-05:00[America/Bogota]","0.0","0.69"

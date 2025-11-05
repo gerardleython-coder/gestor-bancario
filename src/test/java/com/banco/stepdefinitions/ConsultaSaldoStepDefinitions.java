@@ -28,7 +28,7 @@ public class ConsultaSaldoStepDefinitions {
         if (!cuentaExiste) throw new AssertionError("No existe la cuenta");
     }
 
-    @And("debe mostrar la fecha de la última actualización")
+    @And("debe mostrar la fecha de la ultima actualizacion")
     public void muestraFechaUltimaActualizacion() {
         if (!cuentaExiste) throw new AssertionError("No existe la cuenta");
     }

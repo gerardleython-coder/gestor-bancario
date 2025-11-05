@@ -4,13 +4,13 @@ Feature: HU-004 Consulta de Historial de Transacciones
   Para hacer seguimiento de mis movimientos bancarios
 
   Scenario: Consulta exitosa de historial
-    Given el usuario estÃ¡ autenticado en el sistema
+    Given el usuario está autenticado en el sistema
     When solicita el historial de transacciones de su cuenta
-    Then el sistema debe mostrar las Ãºltimas transacciones realizadas
-    And debe incluir la siguiente informaciÃ³n para cada transacciÃ³n
+    Then el sistema debe mostrar las últimas transacciones realizadas
+    And debe incluir la siguiente información para cada transacción
       | fecha | tipo | monto | descripciÃ³n | estado |
 
   Scenario: Filtrado de transacciones por fecha
-    Given el usuario estÃ¡ consultando su historial
+    Given el usuario está consultando su historial
     When aplica un filtro por rango de fechas
-    Then debe ver solo las transacciones del perÃ­odo seleccionado
+    Then debe ver solo las transacciones del período seleccionado

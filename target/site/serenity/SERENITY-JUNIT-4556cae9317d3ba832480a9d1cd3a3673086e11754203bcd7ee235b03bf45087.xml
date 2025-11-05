@@ -1,1 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="HU-003 Transferencia entre Cuentas" skipped="2" tests="2" time="0.56" timestamp="2025-11-04 06:20:33"><testcase name="Transferencia exitosa entre cuentas"><skipped/></testcase><testcase name="Transferencia fallida por saldo insuficiente"><skipped/></testcase></testsuite>

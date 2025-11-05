@@ -26,6 +26,15 @@ test {
     systemProperty "cucumber.filter.tags", System.getProperty("cucumber.filter.tags")
 }
 
+// Ensure resource processing uses UTF-8 so feature files with tildes are read correctly
+tasks.processResources {
+    filteringCharset = 'UTF-8'
+}
+
+tasks.processTestResources {
+    filteringCharset = 'UTF-8'
+}
+
 tasks.withType(Test) {
     systemProperties System.properties
     testLogging.showStandardStreams = true

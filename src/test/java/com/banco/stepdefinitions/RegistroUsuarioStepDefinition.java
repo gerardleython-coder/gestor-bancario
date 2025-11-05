@@ -22,9 +22,6 @@ public class RegistroUsuarioStepDefinition {
     private boolean usuarioRegistrado = false;
     private boolean confirmacionExitosa = false;
     private boolean errorValidacion = false;
-    private boolean cuentaCreada = false;
-    private boolean resumenMostrado = false;
-    private boolean dashboardVisualizado = false;
 
     @Given("el usuario esta en la pagina de registro del sistema")
     public void elUsuarioEstaEnLaPaginaDeRegistro() {
@@ -34,9 +31,8 @@ public class RegistroUsuarioStepDefinition {
     @Given("el usuario accede por primera vez al sistema")
     public void elUsuarioAccedePorPrimeraVezAlSistema() {
         usuarioRegistrado = false;
-        cuentaCreada = false;
-        resumenMostrado = false;
-        dashboardVisualizado = false;
+        confirmacionExitosa = false;
+        errorValidacion = false;
         enPaginaRegistro = true;
     }
 
@@ -99,11 +95,8 @@ public class RegistroUsuarioStepDefinition {
         }
         confirmacionExitosa = true;
     }
-
-    @Then("el sistema debe crear la cuenta bancaria exitosamente")
-    public void sistemaCreaCuentaBancaria() {
-        if (!usuarioRegistrado || !cuentaCreada) {
-            throw new AssertionError("No se pudo crear la cuenta bancaria");
-        }
-    }
+    
+    // Nota: responsabilidades de creación de cuenta y dashboard se han movido
+    // a `UsuarioStepDefinitions.java` para evitar duplicidad de pasos.
+    // Este step-definition queda limitado al flujo de registro de usuario.
 }

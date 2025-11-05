@@ -8,13 +8,13 @@ import net.serenitybdd.screenplay.actors.OnStage;
  */
 public class CommonStepDefinitions {
 
-    @Given("el usuario está autenticado en el sistema")
+    @Given("el usuario esta autenticado en el sistema")
     public void elUsuarioEstaAutenticadoEnElSistema() {
         OnStage.theActorCalled("usuario");
         OnStage.theActorInTheSpotlight().remember("autenticado", true);
     }
 
-    @Given("el usuario está consultando su historial")
+    @Given("el usuario esta consultando su historial")
     public void elUsuarioEstaConsultandoSuHistorial() {
         OnStage.theActorCalled("usuario");
         OnStage.theActorInTheSpotlight().remember("autenticado", true);

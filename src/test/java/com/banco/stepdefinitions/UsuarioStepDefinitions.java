@@ -25,7 +25,7 @@ public class UsuarioStepDefinitions {
         accesoPrimerVez = true;
     }
 
-    @And("solicita la creación de una cuenta bancaria con")
+    @And("solicita la creacion de una cuenta bancaria con")
     public void solicitaLaCreacionDeUnaCuentaBancariaCon(DataTable dataTable) {
         // Validar que el usuario esté autenticado
         if (!usuarioAutenticado && !accesoPrimerVez) {
@@ -40,19 +40,19 @@ public class UsuarioStepDefinitions {
         confirmacionCreacion = cuentaCreada;
     }
 
-    @When("envía una solicitud con un número de cuenta que ya existe")
+    @When("envia una solicitud con un numero de cuenta que ya existe")
     public void enviaUnaSolicitudConUnNumeroDeCuentaQueYaExiste() {
         cuentaUnica = false;
         cuentaCreada = false;
         datosCuentaValidos = false;
     }
 
-    @Then("el sistema debe validar que el número de cuenta sea único")
+    @Then("el sistema debe validar que el numero de cuenta sea unico")
     public void validarNumeroCuentaUnico() {
         if (!cuentaUnica) throw new AssertionError("Número de cuenta duplicado");
     }
 
-    @And("debe recibir una confirmación de creación exitosa")
+    @And("debe recibir una confirmacion de creacion exitosa")
     public void debeRecibirConfirmacionCreacionExitosa() {
         if (!confirmacionCreacion) throw new AssertionError("No se recibió confirmación de creación");
     }
@@ -85,7 +85,7 @@ public class UsuarioStepDefinitions {
         saldosActualizados = true;
     }
 
-    @And("debe generar un comprobante de la transacción")
+    @And("debe generar un comprobante de la transaccion")
     public void debeGenerarUnComprobanteDeLaTransaccion() {
         if (!saldosActualizados) {
             throw new AssertionError("No se actualizaron los saldos antes de generar el comprobante");
@@ -114,14 +114,14 @@ public class UsuarioStepDefinitions {
         consultandoHistorial = true;
     }
 
-    @Then("el sistema debe mostrar las últimas transacciones realizadas")
+    @Then("el sistema debe mostrar las ultimas transacciones realizadas")
     public void elSistemaDebeMostrarLasUltimasTransaccionesRealizadas() {
         if (!consultandoHistorial) {
             throw new AssertionError("No se solicitó el historial de transacciones");
         }
     }
 
-    @And("debe incluir la siguiente información para cada transacción")
+    @And("debe incluir la siguiente informacion para cada transaccion")
     public void debeIncluirLaSiguienteInformacionParaCadaTransaccion(DataTable dataTable) {
         if (!consultandoHistorial) {
             throw new AssertionError("No se está consultando el historial");

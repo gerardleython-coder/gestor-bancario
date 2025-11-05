@@ -1,8 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"HU-005 Creación de Cuenta Bancaria","Creación exitosa de cuenta bancaria","PENDING","2025-11-04T18:20:29.8845802-05:00[America/Bogota]","0.0","0.75"
-"HU-005 Creación de Cuenta Bancaria","Creación fallida por número de cuenta duplicado","PENDING","2025-11-04T18:20:30.7183501-05:00[America/Bogota]","0.0","0.28"
-"Gestión de Usuario y Cuenta Bancaria","Flujo exitoso de registro y creación de cuenta bancaria","PENDING","2025-11-04T18:20:31.128254-05:00[America/Bogota]","0.0","0.76"
-"HU-004 Consulta de Historial de Transacciones","Consulta exitosa de historial","PENDING","2025-11-04T18:20:32.0020772-05:00[America/Bogota]","0.0","0.31"
-"HU-004 Consulta de Historial de Transacciones","Filtrado de transacciones por fecha","PENDING","2025-11-04T18:20:32.3742655-05:00[America/Bogota]","0.0","0.23"
-"HU-003 Transferencia entre Cuentas","Transferencia exitosa entre cuentas","PENDING","2025-11-04T18:20:33.3827827-05:00[America/Bogota]","0.0","0.35"
-"HU-003 Transferencia entre Cuentas","Transferencia fallida por saldo insuficiente","PENDING","2025-11-04T18:20:33.7930203-05:00[America/Bogota]","0.0","0.22"
