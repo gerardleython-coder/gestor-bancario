@@ -4,15 +4,15 @@ Feature: HU-003 Transferencia entre Cuentas
   Para mover mi dinero según mis necesidades
 
   Scenario: Transferencia exitosa entre cuentas
-    Given el usuario está autenticado en el sistema
+    Given el usuario esta autenticado en el sistema
     When realiza una transferencia con los siguientes datos
       | cuenta_origen    | cuenta_destino   | monto    |
       | 123456789       | 987654321        | 50000    |
     Then el sistema debe validar el saldo disponible
     And debe actualizar los saldos de ambas cuentas
-    And debe generar un comprobante de la transacción
+    And debe generar un comprobante de la transaccion
 
   Scenario: Transferencia fallida por saldo insuficiente
-    Given el usuario está autenticado en el sistema
+    Given el usuario esta autenticado en el sistema
     When intenta transferir un monto mayor al saldo disponible
     Then debe recibir un mensaje de error por fondos insuficientes

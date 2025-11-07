@@ -19,6 +19,13 @@ public class UsuarioStepDefinitions {
     private boolean cuentaUnica = true;
     private boolean confirmacionCreacion = false;
     private boolean consultandoHistorial = false;
+    // Variables para manejar transferencias
+    private double saldoOrigen = 100000.0; // Saldo inicial cuenta origen
+    private double saldoDestino = 50000.0; // Saldo inicial cuenta destino
+    private double montoTransferencia = 0.0;
+    private String cuentaOrigen;
+    private String cuentaDestino;
+    private boolean fondosSuficientes = false;
 
     @Given("el cliente accede al portal bancario por primera vez")
     public void elClienteAccedeAlPortalBancarioPorPrimeraVez() {
@@ -66,15 +73,36 @@ public class UsuarioStepDefinitions {
 
     @When("realiza una transferencia con los siguientes datos")
     public void realizaUnaTransferenciaConLosSiguientesDatos(DataTable dataTable) {
-        // La transferencia se procesa solo si el usuario está autenticado
         if (!usuarioAutenticado) {
             throw new AssertionError("El usuario debe estar autenticado para realizar transferencias");
         }
+        cuentaOrigen = dataTable.row(1).get(0);
+        cuentaDestino = dataTable.row(1).get(1);
+        montoTransferencia = Double.parseDouble(dataTable.row(1).get(2));
+        
+        // Validar que las cuentas existan
+        if (cuentaOrigen == null || cuentaDestino == null) {
+            throw new AssertionError("Las cuentas de origen y destino son requeridas");
+        }
+        
+        // Validar que no sea la misma cuenta
+        if (cuentaOrigen.equals(cuentaDestino)) {
+            throw new AssertionError("No se puede transferir a la misma cuenta");
+        }
+        
+        // Verificar fondos suficientes
+        fondosSuficientes = saldoOrigen >= montoTransferencia;
+        saldoValidado = true;
     }
 
     @Then("el sistema debe validar el saldo disponible")
     public void elSistemaDebeValidarElSaldoDisponible() {
-        saldoValidado = true;
+        if (!saldoValidado) {
+            throw new AssertionError("No se ha validado el saldo");
+        }
+        if (!fondosSuficientes) {
+            throw new AssertionError("Saldo insuficiente para realizar la transferencia");
+        }
     }
 
     @And("debe actualizar los saldos de ambas cuentas")
@@ -82,6 +110,13 @@ public class UsuarioStepDefinitions {
         if (!saldoValidado) {
             throw new AssertionError("No se validó el saldo antes de actualizar");
         }
+        if (!fondosSuficientes) {
+            throw new AssertionError("No se pueden actualizar saldos por fondos insuficientes");
+        }
+        
+        // Actualizar saldos
+        saldoOrigen -= montoTransferencia;
+        saldoDestino += montoTransferencia;
         saldosActualizados = true;
     }
 
@@ -90,19 +125,45 @@ public class UsuarioStepDefinitions {
         if (!saldosActualizados) {
             throw new AssertionError("No se actualizaron los saldos antes de generar el comprobante");
         }
+        
+        // Generar comprobante con los datos de la transferencia
+        String comprobante = String.format(
+            "Transferencia exitosa\n" +
+            "Cuenta origen: %s\n" +
+            "Cuenta destino: %s\n" +
+            "Monto: %.2f\n" +
+            "Nuevo saldo origen: %.2f",
+            cuentaOrigen, cuentaDestino, montoTransferencia, saldoOrigen
+        );
         comprobanteGenerado = true;
     }
 
     @When("intenta transferir un monto mayor al saldo disponible")
     public void intentaTransferirUnMontoMayorAlSaldoDisponible() {
+        if (!usuarioAutenticado) {
+            throw new AssertionError("El usuario debe estar autenticado para realizar transferencias");
+        }
+        
+        // Intentar transferir más del saldo disponible
+        montoTransferencia = saldoOrigen + 1000.0;
+        cuentaOrigen = "123456789";
+        cuentaDestino = "987654321";
         saldoValidado = true;
-        saldosActualizados = false;
+        fondosSuficientes = false;
     }
 
     @Then("debe recibir un mensaje de error por fondos insuficientes")
     public void debeRecibirUnMensajeDeErrorPorFondosInsuficientes() {
-        if (saldosActualizados) {
-            throw new AssertionError("Se actualizaron los saldos a pesar de fondos insuficientes");
+        if (fondosSuficientes) {
+            throw new AssertionError("No se detectaron fondos insuficientes");
+        }
+        if (saldoOrigen < montoTransferencia) {
+            String mensajeError = String.format(
+                "Error: Fondos insuficientes\n" +
+                "Saldo disponible: %.2f\n" +
+                "Monto solicitado: %.2f",
+                saldoOrigen, montoTransferencia
+            );
         }
     }
 
